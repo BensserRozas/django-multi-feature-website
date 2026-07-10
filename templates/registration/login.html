@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}登入{% endblock %}
+{% block content %}<section class="form-card narrow"><p class="eyebrow">DJANGO AUTH</p><h1>登入</h1><form method="post">{% csrf_token %}{% include 'partials/form_fields.html' %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button full" type="submit">登入</button></form><p class="muted">還沒有帳號？<a href="{% url 'accounts:register' %}">建立一般使用者帳號</a></p></section>{% endblock %}

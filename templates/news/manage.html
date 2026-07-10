@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}新聞管理{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">STAFF ONLY</p><h1>新聞管理</h1></div><a class="button" href="{% url 'news:create' %}">新增新聞</a></div>
+<div class="table-wrap"><table><thead><tr><th>狀態</th><th>分類</th><th>標題</th><th>編輯者</th><th>操作</th></tr></thead><tbody>
+{% for unit in page_obj %}<tr><td>{% if unit.enabled %}<span class="status published">公開</span>{% else %}<span class="status draft">草稿</span>{% endif %}</td><td>{{ unit.get_catego_display }}</td><td>{{ unit.title }}</td><td>{{ unit.nickname }}</td><td class="table-actions"><a href="{% url 'news:edit' unit.pk %}">編輯</a><form class="inline" method="post" action="{% url 'news:delete' unit.pk %}" onsubmit="return confirm('確定刪除此新聞？');">{% csrf_token %}<button class="danger-link" type="submit">刪除</button></form></td></tr>
+{% empty %}<tr><td colspan="5">尚無新聞。</td></tr>{% endfor %}
+</tbody></table></div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

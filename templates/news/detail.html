@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ unit.title }} · 新聞{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back" href="{% url 'news:index' %}">← 回新聞列表</a>
+  <span class="badge">{{ unit.get_catego_display }}</span>
+  <h1>{{ unit.title }}</h1>
+  <p class="meta">{{ unit.pubtime|date:'Y-m-d H:i' }} · {{ unit.nickname }} · {{ unit.press }} 次瀏覽</p>
+  <div class="prose">{{ unit.message|linebreaks }}</div>
+</article>
+{% endblock %}

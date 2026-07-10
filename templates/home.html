@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}首頁 · Django Portfolio{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">MODERNIZED COURSE PROJECT</p>
+  <h1>Django Multi-Feature Website</h1>
+  <p class="lead">以安全、可重現的方式整理大學 Django 課程作業，展示 CRUD、驗證、關聯模型、檔案上傳、Cookie／Session 與 SQLite。</p>
+  <div class="actions">
+    <a class="button" href="{% url 'news:index' %}">開始瀏覽</a>
+    <a class="button secondary" href="{% url 'board:create' %}">留下 Demo 留言</a>
+  </div>
+</section>
+
+<section class="card-grid" aria-label="主要功能">
+  <article class="card"><span class="card-number">01</span><h2>News</h2><p>公開列表、詳情、瀏覽數與 staff-only CRUD。</p><a href="{% url 'news:index' %}">查看新聞 →</a></article>
+  <article class="card"><span class="card-number">02</span><h2>Guestbook</h2><p>ModelForm、資料驗證、分頁與 CAPTCHA。</p><a href="{% url 'board:list' %}">查看留言 →</a></article>
+  <article class="card"><span class="card-number">03</span><h2>Flowers</h2><p>ForeignKey、ManyToMany、slug 與圖片上傳。</p><a href="{% url 'flowers:list' %}">查看花卉 →</a></article>
+  <article class="card"><span class="card-number">04</span><h2>Learning Labs</h2><p>Cookie、Session、forms 與基礎 template 練習。</p><a href="{% url 'labs:cookie-session' %}">開啟 Labs →</a></article>
+</section>
+{% endblock %}

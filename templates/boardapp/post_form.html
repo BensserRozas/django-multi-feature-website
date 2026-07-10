@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}新增留言{% endblock %}
+{% block content %}<section class="form-card"><p class="eyebrow">PUBLIC CREATE</p><h1>新增留言</h1><p class="muted">Email 僅用於表單驗證，不會公開顯示。</p><form method="post">{% csrf_token %}{% include 'partials/form_fields.html' %}<div class="actions"><button class="button" type="submit">送出留言</button><a class="button secondary" href="{% url 'board:list' %}">取消</a></div></form></section>{% endblock %}

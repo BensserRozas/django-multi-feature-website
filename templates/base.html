@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modernized Django course portfolio project">
+  <title>{% block title %}Django Portfolio{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="主要導覽">
+      <a class="brand" href="{% url 'home' %}">Django Portfolio</a>
+      <div class="nav-links">
+        <a href="{% url 'news:index' %}">新聞</a>
+        <a href="{% url 'board:list' %}">留言板</a>
+        <a href="{% url 'flowers:list' %}">花卉</a>
+        <a href="{% url 'students:list' %}">Labs</a>
+        {% if user.is_staff %}<a href="{% url 'news:manage' %}">新聞管理</a>{% endif %}
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}">{{ user.username }}</a>
+          <form class="inline" method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}<button class="link-button" type="submit">登出</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">登入</a>
+          <a href="{% url 'accounts:register' %}">註冊</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container footer">
+    <p>Modernized university Django coursework · Portfolio edition</p>
+  </footer>
+</body>
+</html>

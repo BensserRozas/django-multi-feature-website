@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}留言板{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CAPTCHA GUESTBOOK</p><h1>留言板</h1></div><a class="button" href="{% url 'board:create' %}">我要留言</a></div>
+<div class="stack">{% for unit in page_obj %}<article class="list-card"><div><span class="badge">{{ unit.get_bgender_display }}</span><h2>{{ unit.btitle }}</h2><div class="prose">{{ unit.bcontent|linebreaks }}</div>{% if unit.bresponse %}<blockquote><strong>站方回覆</strong><br>{{ unit.bresponse|linebreaksbr }}</blockquote>{% endif %}</div><small>{{ unit.bname }} · {{ unit.btime|date:'Y-m-d H:i' }}</small></article>{% empty %}<div class="empty">目前沒有留言。</div>{% endfor %}</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}

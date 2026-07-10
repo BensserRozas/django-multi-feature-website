@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}<section class="form-card"><p class="eyebrow">AUTHENTICATED CRUD</p><h1>{{ page_title }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include 'partials/form_fields.html' %}<div class="actions"><button class="button" type="submit">儲存</button><a class="button secondary" href="{% url 'flowers:list' %}">取消</a></div></form></section>{% endblock %}

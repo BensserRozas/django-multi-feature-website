@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}花卉資料{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">RELATIONAL DATA</p><h1>花卉資料</h1></div>{% if user.is_authenticated %}<a class="button" href="{% url 'flowers:create' %}">新增花卉</a>{% endif %}</div>
+<div class="card-grid">{% for flower in flowers %}<article class="card flower-card">{% if flower.image %}<img src="{{ flower.image.url }}" alt="{{ flower.title }}">{% else %}<div class="image-placeholder" aria-hidden="true">{{ flower.title|first }}</div>{% endif %}<span class="badge">{{ flower.category }}</span><h2><a href="{{ flower.get_absolute_url }}">{{ flower.title }}</a></h2><p>{{ flower.description|truncatechars:100 }}</p><p class="tags">{% for tag in flower.tags.all %}<span>#{{ tag }}</span>{% empty %}<span>無標籤</span>{% endfor %}</p></article>{% empty %}<div class="empty">尚無花卉資料。</div>{% endfor %}</div>
+{% endblock %}

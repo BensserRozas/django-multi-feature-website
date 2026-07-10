@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}帳號資料{% endblock %}
+{% block content %}<section class="article"><p class="eyebrow">AUTHENTICATED</p><h1>{{ user.username }}</h1><dl class="facts"><div><dt>Email</dt><dd>{{ user.email|default:'未設定' }}</dd></div><div><dt>Staff</dt><dd>{{ user.is_staff|yesno:'是,否' }}</dd></div></dl><p>{% if user.is_staff %}<a class="button" href="{% url 'news:manage' %}">進入新聞管理</a>{% else %}一般帳號可操作花卉 CRUD；新聞管理僅限 staff。{% endif %}</p></section>{% endblock %}

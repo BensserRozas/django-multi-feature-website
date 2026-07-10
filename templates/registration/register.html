@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}註冊{% endblock %}
+{% block content %}<section class="form-card narrow"><p class="eyebrow">SAFE REGISTRATION</p><h1>建立帳號</h1><p class="muted">新帳號不是 staff；新聞管理權限需由 Django admin 授予。</p><form method="post">{% csrf_token %}{% include 'partials/form_fields.html' %}<button class="button full" type="submit">建立帳號</button></form></section>{% endblock %}

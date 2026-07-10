@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}新聞 · Django Portfolio{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">PUBLIC READ</p><h1>新聞</h1></div>{% if user.is_staff %}<a class="button" href="{% url 'news:manage' %}">管理新聞</a>{% endif %}</div>
+<div class="stack">
+  {% for unit in page_obj %}
+    <article class="list-card">
+      <div><span class="badge">{{ unit.get_catego_display }}</span><h2><a href="{% url 'news:detail' unit.pk %}">{{ unit.title }}</a></h2><p>{{ unit.message|truncatechars:120 }}</p></div>
+      <small>{{ unit.pubtime|date:'Y-m-d H:i' }} · {{ unit.press }} 次瀏覽</small>
+    </article>
+  {% empty %}<div class="empty">尚無公開新聞。可載入 Demo fixture 後查看。</div>{% endfor %}
+</div>
+{% include 'partials/pagination.html' %}
+{% endblock %}
